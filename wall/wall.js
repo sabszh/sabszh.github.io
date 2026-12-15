@@ -45,7 +45,7 @@ function renderArtefact(item) {
       return `<h1>${title}</h1>`;
     case 'welcome-note':
       return fullLink({ ...item, href: '#portrait' }, `<span class="welcome-greeting">${escape(item.greeting)}</span>
-        <strong>${title}</strong><p>${description}</p>`);
+        <strong>${title}</strong><p>${description}</p>${action('About me')}`);
     case 'photo':
       return fullLink(item, `${img}<span class="hand">hello! <span aria-hidden="true">↗</span></span>`);
     case 'note':
@@ -132,6 +132,7 @@ function paint() {
 }
 
 function setView(mode) {
+  canvas.querySelector('[data-located]')?.removeAttribute('data-located');
   const { w, h } = bounds();
   camera.mode = mode;
   const edge = Math.max(masthead.offsetHeight, toolbar.offsetHeight) + 8;
@@ -156,6 +157,19 @@ function pan(dx, dy) {
   camera.x += dx;
   camera.y += dy;
   paint();
+}
+
+function locateScrap(id) {
+  const scrap = document.getElementById(id);
+  setView('home');
+  const box = scrap.getBoundingClientRect();
+  const frame = viewport.getBoundingClientRect();
+  const top = masthead.getBoundingClientRect().bottom;
+  const bottom = toolbar.getBoundingClientRect().top;
+  pan(frame.left + (frame.width - box.width) / 2 - box.left, (top + bottom - box.height) / 2 - box.top);
+  scrap.setAttribute('data-located', '');
+  scrap.querySelector('a, button')?.focus({ preventScroll: true });
+  document.querySelector('#wall-location').textContent = `${items.get(id).title} is highlighted on the wall.`;
 }
 
 function syncSize() {
@@ -389,9 +403,21 @@ function bindEntries(id) {
 
 function panelContent(id) {
   const item = items.get(id);
+  if (id === 'wall-index') {
+    const groups = [
+      ['Meet me', ['hello', 'now', 'radio']],
+      ['Follow the work', ['research', 'bigswitch', 'human-things']],
+      ['Leave a trace', ['challenge', 'guestbook', 'collaborate']]
+    ];
+    return `${dialogTitle('', 'Wall index')}<p>Pick a scrap to find it on the wall.</p>
+      <div class="wall-catalogue">${groups.map(([label, ids]) => `<section><h3>${label}</h3>
+        <ul>${ids.map(id => `<li><button type="button" data-locate="${id}">
+          ${escape(id === 'hello' ? 'My introduction' : items.get(id).title)} <span aria-hidden="true">↗</span>
+        </button></li>`).join('')}</ul></section>`).join('')}</div>`;
+  }
   if (Object.hasOwn(localForms, id)) return formContent(id);
   if (id === 'projects') {
-    return `${dialogTitle('', 'Things I’ve made')}<ul>${projects.map(project =>
+    return `${dialogTitle('', 'Things I’ve made')}<ul class="project-cards">${projects.map(project =>
       `<li><a href="#${escape(project.id)}"><strong>${escape(project.title)}</strong></a><br>${escape(project.description)}</li>`
     ).join('')}</ul>${links([{ label: 'Original project archive', href: '../projects.html' }])}`;
   }
@@ -426,6 +452,7 @@ function panelContent(id) {
 
 const detailTypes = new Set(['photo', 'research', 'browser', 'envelope', 'archive', 'sticker', 'diagram', 'deck', 'guestbook', 'cabinet', 'memory', 'challenge', 'postcard']);
 let opener = null;
+let destination = null;
 let liftedPaper = null;
 let flight = null;
 
@@ -518,7 +545,10 @@ function flyPaper(direction, onFinish, interruptedPose) {
 function finishClose() {
   dialog.close();
   releasePaper();
-  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  if (destination) {
+    locateScrap(destination);
+    destination = null;
+  } else if (opener?.isConnected) opener.focus({ preventScroll: true });
   opener = null;
 }
 
@@ -530,7 +560,7 @@ function showRoute(trigger) {
   stopFlight();
   const id = location.hash.slice(1);
   const item = items.get(id);
-  if (!detailTypes.has(item?.type) && !['projects', 'playground'].includes(id)) {
+  if (!detailTypes.has(item?.type) && !['projects', 'playground', 'wall-index'].includes(id)) {
     if (liftedPaper && !reducedMotion.matches) paperBack.scrollTop = 0;
     if (!dialog.open || !flyPaper('out', finishClose, interruptedPose)) finishClose();
     return;
@@ -574,6 +604,13 @@ document.addEventListener('click', event => {
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   openRoute(link.hash, link);
+});
+
+panel.addEventListener('click', event => {
+  const target = event.target.closest('[data-locate]');
+  if (!target || destination) return;
+  destination = target.dataset.locate;
+  closeRoute();
 });
 
 function openRoute(hash, trigger) {
