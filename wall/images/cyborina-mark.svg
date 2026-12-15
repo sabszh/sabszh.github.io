@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="cyborina-icon-title">
+  <title id="cyborina-icon-title">Cyborina</title>
+  <rect x="1" y="1" width="62" height="62" rx="10" fill="#141b25"/>
+  <g fill="#fff7e6">
+    <path transform="translate(6 -4) scale(.43)" d="M66.3 103.4Q61.7 106.1 56.4 107.5Q51.1 108.8 44.9 108.8Q28.8 108.8 19.6 99.1Q10.5 89.3 10.5 72.1Q10.5 54.8 19.7 45.0Q28.9 35.2 45.1 35.2Q50.7 35.2 55.9 36.5Q61.1 37.8 66.3 40.6L66.3 57.3Q62.3 53.9 57.5 52.0Q52.8 50.2 47.6 50.2Q38.7 50.2 33.9 55.9Q29.1 61.6 29.1 72.1Q29.1 82.6 33.9 88.2Q38.7 93.8 47.6 93.8Q52.9 93.8 57.6 92.0Q62.2 90.2 66.3 86.6Z"/>
+    <path d="M37 46h16v5H37z"/>
+  </g>
+</svg>

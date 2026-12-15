@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The living scrap wall of Sabrina Zaki Hansen. Research, things I make, things I love, and room for you to leave a trace.">
+  <title>Cyborina — Living Scrap Wall</title>
+  <link rel="icon" href="images/cyborina-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/images/profile_pic.jpg" as="image">
+  <link rel="stylesheet" href="wall.css">
+  <script type="module" src="wall.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" data-view="home">
+      <img class="brand-wordmark" src="images/cyborina-wordmark.svg" alt="Cyborina">
+    </a>
+    <nav aria-label="Find on the wall">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#playground">Playground</a>
+      <a href="#portrait">About</a>
+      <a href="#guestbook" class="nav-guest">Guestbook <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="viewport" tabindex="0" aria-label="Scrap wall canvas" aria-describedby="canvas-help">
+    <section id="canvas" aria-label="The collection">
+      <img class="pressed-sprig" src="images/pressed-sprig.webp" width="448" height="672" alt="" draggable="false">
+      <div class="photo-strip" aria-hidden="true">
+        <img src="../assets/images/profile_pic.jpg" alt="" draggable="false">
+        <img src="../assets/images/profile_pic.jpg" alt="" draggable="false">
+        <img src="../assets/images/profile_pic.jpg" alt="" draggable="false">
+      </div>
+      <div class="halftone-fragment" aria-hidden="true"></div>
+      <div class="pattern-fragment" aria-hidden="true"></div>
+      <div class="sketch-fragment" aria-hidden="true">
+        <img src="../assets/images/project-human-things.svg" alt="" draggable="false">
+      </div>
+    </section>
+    <noscript><p class="noscript">The wall needs JavaScript to move around. <a href="../">Visit Sabrina’s portfolio</a>, <a href="../projects.html">browse projects</a>, or <a href="../writing.html">read Slowdown</a>.</p></noscript>
+  </main>
+
+  <footer class="toolbar" aria-label="Wall controls">
+    <p id="canvas-help"><span aria-hidden="true">✥</span> <span class="desktop-help">Drag to explore · Arrow keys to pan</span><span class="mobile-help">Swipe to explore</span></p>
+    <div class="tools">
+      <button type="button" data-view="home" title="Reset to the opening composition">Home</button>
+      <button type="button" data-view="fit" title="Fit the entire wall">Overview</button>
+      <div class="zoom-tools" aria-label="Zoom controls" role="group">
+        <button type="button" data-view="out" aria-label="Zoom out">−</button>
+        <output id="zoom" aria-label="Wall zoom">100%</output>
+        <button type="button" data-view="in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-shell">
+      <div id="paper-face" inert aria-hidden="true" hidden></div>
+      <div id="detail-back">
+        <button type="button" id="close" class="close" aria-label="Close and return to the wall">×</button>
+        <div id="detail-content"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
